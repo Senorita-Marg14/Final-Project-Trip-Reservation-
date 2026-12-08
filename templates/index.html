@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Home Page{% endblock %}
+
+{% block content %}
+<h2>Home</h2>
+<form method="post">
+    <label for="option">Choose a menu option</label>
+    <select name="option" id="option">
+        <option value="reserve">Reserve a Seat</option>
+        <option value="admin">Admin Log-in</option>
+    </select>
+    <button type="submit">Submit</button>
+</form>
+
+{% endblock %}
