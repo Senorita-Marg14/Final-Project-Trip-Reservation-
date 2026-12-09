@@ -1,6 +1,6 @@
 import os
 import datetime
-from flask import Flask, render_template, flash, url_for, redirect, request
+from flask import Flask, render_template, flash, url_for, redirect, request, session 
 from flask_sqlalchemy import SQLAlchemy
 
 app = Flask(__name__)
@@ -28,16 +28,17 @@ class Reservations(db.Model):
     created = db.Column(db.DateTime, nullable=False, server_default=db.func.current_timestamp())
 
 
-#bus seating 
+#seating chart rows/columsn
 ROWS = 12
 COLUMNS = 4
+
 #cost matrix function 
 def get_cost_matrix():
     cost_matrix = [[100, 75, 50, 100] for row in range(12)]
     return cost_matrix
 
 
-#make a flight chart 
+#make a seating chart 
 def get_seat_chart():
     seat_chart = []
     for row in range(ROWS):
@@ -53,12 +54,38 @@ def get_seat_chart():
 def get_reservation_code():
     return None
 
+
+#get the total price of the reservations
+def get_total():
+    cost = get_cost_matrix()
+    total = 0
+
+    all_reservations = Reservations.query.all()
+    for reservation in all_reservations:
+        total_sales = total_sales + cost[reservation.seatRow][reservation.seatColumn]
+
+    return total
+
 #validate the user seat choice 
 def validate_seat_selection():
-    return None
+    if user_row == "" or user_column == "":
+        flash("You must choose a seat and a row")
+        return None, None
+    row = int(user_row) -1
+    column = int(user_column) -1
 
+    if row < 0 or row >= ROWS or column < 0 or column > COLUMNS:
+        flash("You must choose a valid seat")
+        return None, None
 
-#html routes
+    seat_unavailable = Reservations.query.filterby(seatRow=row, seatColumn=column).first()
+    if seat_unavailable:
+        flash("The selected seat is already taken. Please choose another")
+        return None, None
+
+    return row, column
+
+#HTML ROUTES
 
 #reservation page
     #first name, last name, seat row, seat column 
@@ -71,10 +98,11 @@ def reserve():
     if first_name == "" or last_name == "":
         flash("Please enter both first and last name")
     else:
-        row, column = validate_seat(request.form["row"]), request.form["column"]
+        row, column = validate_seat_selection(request.form["row"]), request.form["column"]
 
         if row is not None:
             reservation_code = get_reservation_code()
+
 #home page 
 @app.route("/", methods=("GET", "POST"))
 def index():
@@ -87,17 +115,31 @@ def index():
             return redirect(url_for("reserve"))
         else: 
             flash("Please choose an option")
-
     return render_template("index.html")
 
+#admin login route
+@app.route("/admin/login", methods=("GET", "POST"))
+def admin_login():
+    if request.method == "POST":
+        username = request.form["username"].strip()
+        password = request.form["password"]
 
+        admin_account = Admin.query.filter_by(username=username).first()
 
+        if admin_account and admin_account.password == password:
+            session["admin"] = admin_account.username
+            return redirect(url_for("admin"))
+        else:
+            flash("Login with an authorized admin account")
+    return render_template("admin_login.html")
 
+#admin page logout 
+@app.route("/admin/logout")
+def admin_logout():
+    session.pop("admin", None)
+    flash("Logout Successful")
+    return redirect(url_for("index"))
 
-
-
-
-
-
+#Main function to run 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5010)
