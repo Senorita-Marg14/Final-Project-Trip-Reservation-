@@ -49,8 +49,33 @@ def get_seat_chart():
 
     return seat_chart
 
+#get reservation code
+def get_reservation_code():
+    return None
+
+#validate the user seat choice 
+def validate_seat_selection():
+    return None
+
 
 #html routes
+
+#reservation page
+    #first name, last name, seat row, seat column 
+@app.route("/reserve", methods=("GET", "POST"))
+def reserve():
+    if request.method == "POST":
+        first_name = request.form["first_name"].strip()
+        last_name = request.form["last_name"].strip()
+
+    if first_name == "" or last_name == "":
+        flash("Please enter both first and last name")
+    else:
+        row, column = validate_seat(request.form["row"]), request.form["column"]
+
+        if row is not None:
+            reservation_code = get_reservation_code()
+#home page 
 @app.route("/", methods=("GET", "POST"))
 def index():
     if request.method == "POST":
