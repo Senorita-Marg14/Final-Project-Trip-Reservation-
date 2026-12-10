@@ -53,10 +53,18 @@ body {
     margin: 4px;
 }
 
-.nav {
+.return_home {
     display: inline-block;
     margin: 8px;
-    background-color: lightsalmon;
+    background-color: rgb(109, 213, 30);
+    border: 1px solid black;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.logout {
+    display: inline-block;
+    margin: 8px;
+    background-color: rgb(213, 98, 98);
     border: 1px solid black;
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
