@@ -131,7 +131,7 @@ def reserve():
                 db.session.commit()
 
                 flash(f"A reservation has been made for {first_name} {last_name}, your reservation code is: {reservation_code}")
-    return render_template("reserve.html", seating_chart=get_seat_chart(), cost_matrix=get_cost_matrix(), rows=ROWS, columns=COLUMNS)
+    return render_template("reservation.html", seating_chart=get_seat_chart(), cost_matrix=get_cost_matrix(), rows=ROWS, columns=COLUMNS)
 
 
 
