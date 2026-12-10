@@ -48,6 +48,19 @@ body {
     border: none;
 }
 
+.alert {
+    background-color: coral;
+    margin: 4px;
+}
+
+.nav {
+    display: inline-block;
+    margin: 8px;
+    background-color: lightsalmon;
+    border: 1px solid black;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
 
 
 

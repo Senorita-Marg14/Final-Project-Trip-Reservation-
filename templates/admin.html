@@ -2,8 +2,8 @@
 {% block title %}Admin Page{% endblock %}
 
 {% block content %}
+<a href="{{ url_for('admin_logout' )}}" class="nav">Log Out</a>
 <h3>Admin Page</h3>
-<a href="{{ url_for('admin_logout' )}}">Log Out</a>
 
 {% include "seat_chart.html" %}
 
