@@ -133,6 +133,8 @@ def admin_login():
             flash("Login with an authorized admin account")
     return render_template("admin_login.html")
 
+#admin page details 
+@app.route
 #admin page logout 
 @app.route("/admin/logout")
 def admin_logout():
