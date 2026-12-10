@@ -59,8 +59,8 @@ def create_reservation_code(first_name):
 
     for i in range(len(first_name)):
         reservation_code += first_name[i]
-    if i < len(secret_code):
-        reservation_code += secret_code[i]
+        if i < len(secret_code):
+            reservation_code += secret_code[i]
     reservation_code += secret_code[len(first_name):]
     return reservation_code
 
@@ -83,7 +83,7 @@ def validate_seat_selection(user_row, user_column):
     row = int(user_row) -1
     column = int(user_column) -1
 
-    if row < 0 or row >= ROWS or column < 0 or column > COLUMNS:
+    if row < 0 or row >= ROWS or column < 0 or column >= COLUMNS:
         flash("You must choose a valid seat")
         return None, None
 
@@ -161,7 +161,7 @@ def admin():
         return redirect(url_for("admin_login"))
 
     all_reservations = Reservations.query.all()
-    return render_template("admin.html", seat_chart=get_seat_chart(), total_sales=get_total(), reservations=all_reservations)
+    return render_template("admin.html", seating_chart=get_seat_chart(), total_sales=get_total(), reservations=all_reservations)
 
 #delete button on the admin page
 @app.route("/admin/delete/<int:reservation_id>", methods=("POST",))

@@ -1,9 +1,11 @@
 {% extends "base.html" %}
-{% block title %}Admin Page{% endblock %}
+{% block title %}Reservation Page{% endblock %}
 
 {% block content %}
 
 <h2> Seat Reservation </h2>
+
+{% include "seat_chart.html" %}
 
 <form method="post">
     <label for="first_name">First Name</label>
@@ -19,10 +21,10 @@
         {% endfor %}
     </select>
 
-    <label for="colum">Choose a Seat</label>
+    <label for="column">Choose a Seat</label>
     <select name="column" id="column">
         {% for c in range(1, columns +1) %}
-            <option value="{{ c }}">{{ c }}s</option>
+            <option value="{{ c }}">{{ c }}</option>
         {% endfor %}
     </select>
 
