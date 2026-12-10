@@ -3,9 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width-device-width, initial-scale=1.0">
-    <title>{% block title %} Trip Reservation System {% endblock % }</title>
+    <title>{% block title %} Trip Reservation System {% endblock %}</title>
+    
 </head>
 
+<body>
+    <header>
+        <h1>Trip Reservation Application</h1>
+    </header>
+    <a class="return_home" href="{{ url_for('index') }}">Main Menu</a>
+
+    <div class="content">
+
+        {% for message in get_flashed_messages() %}
+            <div class="alert">{{ message }}</div>
+        {% endfor %}
+        {% block content %} {% endblock %}
+    </div>
+
+
+</body>
 
 
 

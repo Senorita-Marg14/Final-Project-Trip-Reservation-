@@ -7,6 +7,8 @@ app = Flask(__name__)
 app.config["DEBUG"] = True
 app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "your secret key")
 
+basedir = os.path.abspath(os.path.dirname(__file__))
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///" + os.path.join(basedir, "reservations.db")
 
 #database stuff
 db = SQLAlchemy(app)
@@ -24,7 +26,7 @@ class Reservations(db.Model):
     passengerName = db.Column(db.Text, nullable=False)
     seatRow = db.Column(db.Integer, nullable=False)
     seatColumn = db.Column(db.Integer, nullable=False)
-    eTicketNumber = db.Column(db.Integer, nullable=False)
+    eTicketNumber = db.Column(db.Text, nullable=False)
     created = db.Column(db.DateTime, nullable=False, server_default=db.func.current_timestamp())
 
 
@@ -51,9 +53,16 @@ def get_seat_chart():
     return seat_chart
 
 #get reservation code
-def get_reservation_code():
-    return None
+def create_reservation_code(first_name):
+    secret_code = "INFOTC4320"
+    reservation_code = ""
 
+    for i in range(len(first_name)):
+        reservation_code += first_name[i]
+    if i < len(secret_code):
+        reservation_code += secret_code[i]
+    reservation_code += secret_code[len(first_name):]
+    return reservation_code
 
 #get the total price of the reservations
 def get_total():
@@ -62,12 +71,12 @@ def get_total():
 
     all_reservations = Reservations.query.all()
     for reservation in all_reservations:
-        total_sales = total_sales + cost[reservation.seatRow][reservation.seatColumn]
+        total = total + cost[reservation.seatRow][reservation.seatColumn]
 
     return total
 
 #validate the user seat choice 
-def validate_seat_selection():
+def validate_seat_selection(user_row, user_column):
     if user_row == "" or user_column == "":
         flash("You must choose a seat and a row")
         return None, None
@@ -78,7 +87,7 @@ def validate_seat_selection():
         flash("You must choose a valid seat")
         return None, None
 
-    seat_unavailable = Reservations.query.filterby(seatRow=row, seatColumn=column).first()
+    seat_unavailable = Reservations.query.filter_by(seatRow=row, seatColumn=column).first()
     if seat_unavailable:
         flash("The selected seat is already taken. Please choose another")
         return None, None
@@ -86,22 +95,6 @@ def validate_seat_selection():
     return row, column
 
 #HTML ROUTES
-
-#reservation page
-    #first name, last name, seat row, seat column 
-@app.route("/reserve", methods=("GET", "POST"))
-def reserve():
-    if request.method == "POST":
-        first_name = request.form["first_name"].strip()
-        last_name = request.form["last_name"].strip()
-
-    if first_name == "" or last_name == "":
-        flash("Please enter both first and last name")
-    else:
-        row, column = validate_seat_selection(request.form["row"]), request.form["column"]
-
-        if row is not None:
-            reservation_code = get_reservation_code()
 
 #home page 
 @app.route("/", methods=("GET", "POST"))
@@ -117,7 +110,34 @@ def index():
             flash("Please choose an option")
     return render_template("index.html")
 
+#reservation route 
+    #first name, last name, seat row, seat column, 
+@app.route("/reserve", methods=("GET", "POST"))
+def reserve():
+    if request.method == "POST":
+        first_name = request.form["first_name"].strip()
+        last_name = request.form["last_name"].strip()
+
+        if first_name == "" or last_name == "":
+            flash("You must enter a first and last name for the reservation")
+        else:
+            row, column = validate_seat_selection(request.form["row"], request.form["column"])
+
+            if row is not None:
+                reservation_code = create_reservation_code(first_name)
+
+                new_reservation = Reservations(passengerName=first_name + " " + last_name, seatRow = row, seatColumn=column, eTicketNumber=reservation_code)
+                db.session.add(new_reservation)
+                db.session.commit()
+
+                flash(f"A reservation has been made for {first_name} {last_name}, your reservation code is: {reservation_code}")
+    return render_template("reserve.html", seating_chart=get_seat_chart(), cost_matrix=get_cost_matrix(), rows=ROWS, columns=COLUMNS)
+
+
+
+
 #admin login route
+    #username, password
 @app.route("/admin/login", methods=("GET", "POST"))
 def admin_login():
     if request.method == "POST":
@@ -134,7 +154,31 @@ def admin_login():
     return render_template("admin_login.html")
 
 #admin page details 
-@app.route
+@app.route("/admin")
+def admin():
+    if "admin" not in session:
+        flash("You must be logged in as an adminstrator to access this page")
+        return redirect(url_for("admin_login"))
+
+    all_reservations = Reservations.query.all()
+    return render_template("admin.html", seat_chart=get_seat_chart(), total_sales=get_total(), reservations=all_reservations)
+
+#delete button on the admin page
+@app.route("/admin/delete/<int:reservation_id>", methods=("POST",))
+def admin_delete_reservation(reservation_id):
+    if "admin" not in session:
+        flash("You must be logged in as an admin to delete a reservation")
+        return redirect(url_for("admin_login"))
+
+    reservation = Reservations.query.filter_by(id=reservation_id).first()
+    if reservation:
+        name = reservation.passengerName
+        db.session.delete(reservation)
+        db.session.commit()
+        flash(f"Deleted Reservation under the name {reservation.passengerName}")
+
+    return redirect(url_for("admin"))
+
 #admin page logout 
 @app.route("/admin/logout")
 def admin_logout():

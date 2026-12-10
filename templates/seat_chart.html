@@ -13,8 +13,35 @@
     <th>Seat 2</th>
     <th>Seat 3</th>
     <th>Seat 4</th>
-    {% for row in seat_chart %}
-    
+    {% for i in range(12) %}
+    <tr>
+        <th>{{ i +1 }}</th>
+        {% of seating_chart[i][0] == 'X' %}
+            <td class="taken">X</td>
+        {% else %}
+            <td class="open">0</td>
+        {% endif %}
+        {% if seating_chart[i][1] == 'X' %}
+            <td class="taken">X</td>
+        {% else %}
+            <td class="open">0</td>
+        {% endif %}
+
+        <td class="aisle"></td>
+
+        {% if seating_chart[i][2] == 'X' %}
+            <td class="taken">X</td>
+        {% else %}
+            <td class="open">0</td>
+        {% endif %}
+
+        {% if seating_chart[i][3] == 'X' %}
+            <td class="taken">X</td>
+        {% else %}
+            <td class="open">0</td>
+        {% endif %}
+    </tr>
+{% endfor %}
 
 
 

@@ -1,0 +1,13 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: trip_reservation_image
+    container_name: trip_reservation_container
+    ports:
+      - "5010:5010"
+    volumes:
+      - .:/app
+    environment:
+      FLASK_DEBUG: "1"
