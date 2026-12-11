@@ -1,35 +1,83 @@
+
 {% extends "base.html" %}
-{% block title %}Reservation Page{% endblock %}
+{% block title %}Seat Reservation{% endblock %}
 
 {% block content %}
 
-<h2> Seat Reservation </h2>
+<h2>Reserve Your Seat</h2>
+<p>Select an available seat and enter your information to complete your reservation.</p>
 
-{% include "seat_chart.html" %}
+<div class="reservation-layout">
 
-<form method="post">
-    <label for="first_name">First Name</label>
-    <input type="text" name="first_name" id="first_name" required>
+    <div class="seating-section">
+        {% include "seat_chart.html" %}
+    </div>
 
-    <label for="last_name">Last Name</label>
-    <input type="text" name="last_name" id="last_name" required>
+    <div class="reservation-section">
 
-    <label for="row">Choose a Row</label>
-    <select name="row" id="row">
-        {% for r in range (1, rows +1) %}
-            <option value="{{ r }}">{{ r }}</option>
-        {% endfor %}
-    </select>
+        <form method="post">
 
-    <label for="column">Choose a Seat</label>
-    <select name="column" id="column">
-        {% for c in range(1, columns +1) %}
-            <option value="{{ c }}">{{ c }}</option>
-        {% endfor %}
-    </select>
+            <h2>Reservation Details</h2>
 
-    <button type="submit">Reserve your Seat</button>
+            <label for="first_name">First Name</label>
+            <input type="text" name="first_name"
+                   id="first_name" required>
 
-</form>
+            <label for="last_name">Last Name</label>
+            <input type="text" name="last_name"
+                   id="last_name" required>
+
+            <label for="row">Choose a Row</label>
+            <select name="row" id="row" required>
+                <option value="">Select a row</option>
+
+                {% for r in range(1, rows + 1) %}
+                    <option value="{{ r }}">{{ r }}</option>
+                {% endfor %}
+
+            </select>
+
+            <label for="column">Choose a Seat</label>
+            <select name="column" id="column" required
+                    onchange="updatePrice()">
+
+                <option value="">Select a seat</option>
+
+                {% for c in range(1, columns + 1) %}
+                    <option value="{{ c }}">
+                        Seat {{ c }} - ${{ cost_matrix[0][c - 1] }}
+                    </option>
+                {% endfor %}
+
+            </select>
+
+            <div class="price-box">
+                <span>Seat Price</span>
+                <h2 id="seat-price">$0.00</h2>
+            </div>
+
+            <button type="submit">Reserve Your Seat</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+    const prices = JSON.parse('{{ cost_matrix[0] | tojson }}');
+
+    function updatePrice() {
+        const seat = document.getElementById("column").value;
+        const priceDisplay = document.getElementById("seat-price");
+
+        if (seat === "") {
+            priceDisplay.textContent = "$0.00";
+        } else {
+            priceDisplay.textContent =
+                "$" + prices[Number(seat) - 1].toFixed(2);
+        }
+    }
+</script>
 
 {% endblock %}

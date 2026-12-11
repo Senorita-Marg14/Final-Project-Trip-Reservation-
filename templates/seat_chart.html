@@ -1,44 +1,42 @@
 
-<h2>Seating Chart</h2>
-<p> 0 = Open Seat</p>
-<p> X = Seat Taken </p>
+<h2>Bus Seating Chart</h2>
 
-<table class = "seat_chart">
+<div class="seat-legend">
+    <span class="legend-open">Available</span>
+    <span class="legend-taken">Reserved</span>
+</div>
+
+<p class="bus-front">Front of Bus</p>
+
+<table class="seat_chart">
     <tr>
-    <th>Row</th>
-    <th>Seat 1</th>
-    <th>Seat 2</th>
-    <th class="blank">Aisle</th>
-    <th>Seat 3</th>
-    <th>Seat 4</th>
+        <th>Row</th>
+        <th>Seat 1<br>$100</th>
+        <th>Seat 2<br>$75</th>
+        <th class="blank">Aisle</th>
+        <th>Seat 3<br>$50</th>
+        <th>Seat 4<br>$100</th>
     </tr>
+
     {% for i in range(12) %}
     <tr>
-        <th>{{ i +1 }}</th>
-        {% if seating_chart[i][0] == 'X' %}
-            <td class="taken">X</td>
-        {% else %}
-            <td class="open">0</td>
-        {% endif %}
-        {% if seating_chart[i][1] == 'X' %}
-            <td class="taken">X</td>
-        {% else %}
-            <td class="open">0</td>
-        {% endif %}
+        <th>{{ i + 1 }}</th>
 
-        <td class="blank1"></td>
+        {% for j in range(4) %}
 
-        {% if seating_chart[i][2] == 'X' %}
-            <td class="taken">X</td>
-        {% else %}
-            <td class="open">0</td>
-        {% endif %}
+            {% if j == 2 %}
+                <td class="blank1"></td>
+            {% endif %}
 
-        {% if seating_chart[i][3] == 'X' %}
-            <td class="taken">X</td>
-        {% else %}
-            <td class="open">0</td>
-        {% endif %}
+            {% if seating_chart[i][j] == 'X' %}
+                <td class="taken">X</td>
+            {% else %}
+                <td class="open">{{ j + 1 }}</td>
+            {% endif %}
+
+        {% endfor %}
     </tr>
-{% endfor %}
+    {% endfor %}
 </table>
+
+<p class="bus-front">Rear of Bus</p>

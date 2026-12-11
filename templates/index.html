@@ -1,15 +1,24 @@
+
 {% extends "base.html" %}
 {% block title %}Home Page{% endblock %}
 
 {% block content %}
-<h2>Home</h2>
-<form method="post">
-    <label for="option">Choose a menu option</label>
-    <select name="option" id="option">
-        <option value="reserve">Reserve a Seat</option>
-        <option value="admin">Admin Log-in</option>
-    </select>
-    <button type="submit">Submit</button>
-</form>
+
+<div class="home-menu">
+    <h2>Welcome to the Trip Reservation System</h2>
+    <p>Please select an option below to continue.</p>
+
+    <div class="menu-options">
+
+        <a href="{{ url_for('reserve') }}" class="menu-card">
+            <h3>Reserve a Seat</h3>
+        </a>
+
+        <a href="{{ url_for('admin_login') }}" class="menu-card">
+            <h3>Administrator Login</h3>
+        </a>
+
+    </div>
+</div>
 
 {% endblock %}

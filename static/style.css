@@ -1,76 +1,377 @@
+
+/* General page styling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #f0f2f5;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #333;
+}
+
+/* Header */
+header {
+    background-color: #243b53;
+    color: white;
+    text-align: center;
+    padding: 24px 15px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+/* Main content */
+.content {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 30px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+h2, h3 {
+    color: #243b53;
+    margin-top: 15px;
+}
+
+/* Forms */
 form {
     display: flex;
     flex-direction: column;
-    background-color: lightgrey;
-    padding: 4px;
-    gap: 5px;
-    font-family: 'Gill Sans', 'Gill Sans MT', 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif
+    gap: 10px;
+    max-width: 450px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 6px;
 }
 
-header{
-    display: flex;
-    flex-direction: column;
-    text-align: center;
-    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif'
+label {
+    font-size: 14px;
+    font-weight: bold;
 }
 
-button {
-    padding: 4px;
+input, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    font-size: 15px;
     background-color: white;
-    border: 1px solid grey;
-    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif
 }
 
+input:focus, select:focus {
+    outline: 2px solid #9ab5ce;
+    border-color: #243b53;
+}
+
+/* Buttons */
+button {
+    padding: 11px 18px;
+    background-color: #243b53;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #365673;
+}
+
+/* Main menu button */
+.return_home {
+    display: inline-block;
+    margin: 20px 25px 0;
+    padding: 10px 18px;
+    background-color: #243b53;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.return_home:hover {
+    background-color: #365673;
+}
+
+/* Logout button */
+.logout {
+    display: inline-block;
+    padding: 10px 18px;
+    background-color: #b33a3a;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.logout:hover {
+    background-color: #922d2d;
+}
+
+/* Tables */
 table {
     border-collapse: collapse;
+    margin: 20px auto;
+    max-width: 100%;
 }
 
 th, td {
-    border: 1px solid black;
-    padding: 4px;
+    border: 1px solid #ccc;
+    padding: 10px 15px;
     text-align: center;
 }
 
 th {
-    background-color: lightgrey;
+    background-color: #243b53;
+    color: white;
 }
 
-body {
-    background-color: lightblue;
+/* Seating chart */
+.seat_chart {
+    margin: 20px auto;
 }
+
+.seat_chart td {
+    min-width: 55px;
+}
+
+/* Available seats */
+.open {
+    background-color: #d4edda;
+    color: #236b35;
+    font-weight: bold;
+}
+
+/* Reserved seats */
+.taken {
+    background-color: #f8d7da;
+    color: #a12632;
+    font-weight: bold;
+}
+
+/* Bus aisle */
 .blank {
-    background-color: lightgrey;
-    width: 20px;
-    font-family:Arial, Helvetica, sans-serif
+    background-color: #e5e7eb;
+    color: #555;
+    width: 35px;
 }
 
 .blank1 {
     border: none;
+    background-color: white;
 }
 
+/* Notification messages */
 .alert {
-    background-color: coral;
-    margin: 4px;
+    padding: 14px;
+    margin: 15px 0;
+    background-color: #e8f0fa;
+    border: 1px solid #b8cde3;
+    border-left: 4px solid #243b53;
+    border-radius: 4px;
 }
 
-.return_home {
-    display: inline-block;
-    margin: 8px;
-    background-color: rgb(109, 213, 30);
-    border: 1px solid black;
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+/* Administrator reservation table */
+.list {
+    width: 100%;
+    font-size: 14px;
 }
 
-.logout {
-    display: inline-block;
-    margin: 8px;
-    background-color: rgb(213, 98, 98);
-    border: 1px solid black;
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+.list tr:nth-child(even) {
+    background-color: #f5f6f8;
 }
 
+.list form {
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: none;
+}
 
+.list button {
+    background-color: #b33a3a;
+    padding: 7px 12px;
+    font-size: 13px;
+}
 
+.list button:hover {
+    background-color: #922d2d;
+}
 
+/* Smaller screens */
+@media (max-width: 700px) {
+    .content {
+        margin: 15px;
+        padding: 15px;
+        overflow-x: auto;
+    }
 
+    header h1 {
+        font-size: 22px;
+    }
 
+    th, td {
+        padding: 7px;
+    }
+
+    .seat_chart td {
+        min-width: 35px;
+    }
+
+    form {
+        width: 100%;
+    }
+}
+
+/* Home page menu */
+.home-menu {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.home-menu p {
+    color: #666;
+}
+
+.menu-options {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+}
+.menu-card {
+    flex: 1;
+    min-width: 220px;
+    max-width: 350px;
+    padding: 25px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: #f8f9fa;
+    text-decoration: none;
+    color: #243b53;
+}
+
+.menu-card h3 {
+    margin-top: 0;
+    font-size: 20px;
+}
+
+.menu-card p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.menu-card:hover {
+    background-color: #e8f0fa;
+    border-color: #243b53;
+}
+
+/* Reservation page layout */
+.reservation-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: start;
+    margin-top: 25px;
+}
+
+.seating-section {
+    text-align: center;
+}
+
+.reservation-section form {
+    margin-top: 0;
+}
+
+.reservation-section h2 {
+    margin-top: 0;
+}
+
+/* Seating chart legend */
+.seat-legend {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.legend-open,
+.legend-taken {
+    padding: 7px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.legend-open {
+    background-color: #d4edda;
+    color: #236b35;
+}
+
+.legend-taken {
+    background-color: #f8d7da;
+    color: #a12632;
+}
+
+/* Bus layout */
+.bus-front {
+    color: #777;
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.seat_chart {
+    border-collapse: separate;
+    border-spacing: 4px;
+}
+
+.seat_chart td,
+.seat_chart th {
+    padding: 9px;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.seat_chart .blank1 {
+    background-color: transparent;
+}
+
+.seat_chart .blank {
+    background-color: transparent;
+    color: #777;
+    border: none;
+}
+
+/* Reservation price */
+.price-box {
+    background-color: #e8f0fa;
+    border: 1px solid #c5d5e5;
+    padding: 15px;
+    border-radius: 5px;
+    margin: 10px 0;
+}
+
+.price-box span {
+    font-size: 14px;
+    color: #555;
+}
+
+.price-box h2 {
+    margin: 5px 0 0;
+    font-size: 26px;
+}
+
+/* Mobile layout */
+@media (max-width: 800px) {
+    .reservation-layout {
+        grid-template-columns: 1fr;
+    }
+}
